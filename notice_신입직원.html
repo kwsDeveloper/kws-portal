@@ -8,197 +8,107 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
   <style>
     :root {
-      --bg: #f0f4f8;
-      --surface: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --text-sub: #64748b;
-      --accent: #1e40af;
-      --accent-light: #eff4ff;
-      --accent-bar: #1e40af;
-      --warn-bg: #fff7ed;
-      --warn-border: #fed7aa;
-      --warn-text: #9a3412;
-      --copy-bg: #f1f5f9;
-      --copy-hover: #e2e8f0;
-      --success: #16a34a;
+      --bg: #f0f4f8; --surface: #ffffff; --border: #e2e8f0; --text: #1e293b;
+      --text-sub: #64748b; --accent: #1e40af; --accent-bar: #1e40af;
+      --warn-bg: #fff7ed; --warn-border: #fed7aa; --warn-text: #9a3412;
+      --copy-bg: #f1f5f9; --copy-hover: #e2e8f0; --success: #16a34a;
+      --edit-bg: #fffbeb; --edit-border: #fbbf24;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0f172a;
-        --surface: #1e293b;
-        --border: #334155;
-        --text: #f1f5f9;
-        --text-sub: #94a3b8;
-        --accent: #60a5fa;
-        --accent-light: #1e3a5f;
-        --accent-bar: #3b82f6;
-        --warn-bg: #431407;
-        --warn-border: #9a3412;
-        --warn-text: #fdba74;
-        --copy-bg: #0f172a;
-        --copy-hover: #334155;
+        --bg: #0f172a; --surface: #1e293b; --border: #334155; --text: #f1f5f9;
+        --text-sub: #94a3b8; --accent: #60a5fa; --accent-bar: #3b82f6;
+        --warn-bg: #431407; --warn-border: #9a3412; --warn-text: #fdba74;
+        --copy-bg: #0f172a; --copy-hover: #334155;
+        --edit-bg: #1c1a09; --edit-border: #d97706;
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Noto Sans KR', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 40px 16px 80px;
-      font-size: 14px;
-      line-height: 1.7;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 16px 80px; font-size: 14px; line-height: 1.7;
     }
-    .wrap {
-      max-width: 640px;
-      margin: 0 auto;
-    }
+    .wrap { max-width: 640px; margin: 0 auto; }
 
-    /* Header */
-    .header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .header .org {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .header h1 {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 12px;
-    }
-    .header p {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.8;
-    }
+    .header { text-align: center; margin-bottom: 32px; }
+    .header .org { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
+    .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+    .header p { font-size: 14px; color: var(--text-sub); }
 
-    /* Card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 20px;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,.06);
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 24px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .card-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .card-link {
-      margin-left: auto;
-      font-size: 12px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .card-link:hover { text-decoration: underline; }
-    .card-body { padding: 20px 24px; }
-
-    /* Row */
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .row:last-child { border-bottom: none; }
-    .row-label {
-      font-size: 12px;
-      color: var(--text-sub);
-      font-weight: 500;
-      width: 90px;
-      flex-shrink: 0;
-    }
-    .row-value {
-      font-size: 14px;
-      color: var(--text);
-      font-weight: 500;
-      flex: 1;
-      word-break: break-all;
-    }
-    .copy-btn {
-      background: var(--copy-bg);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: background .15s;
-      white-space: nowrap;
-      font-family: 'Noto Sans KR', sans-serif;
-    }
-    .copy-btn:hover { background: var(--copy-hover); }
-    .copy-btn.copied { color: var(--success); }
-
-    /* Warning */
-    .warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--warn-text);
-      margin-top: 14px;
-      font-weight: 500;
-    }
-
-    /* Welcome box */
     .welcome {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--accent-bar);
-      border-radius: 12px;
-      padding: 28px 28px;
-      margin-bottom: 28px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-bar); border-radius: 12px;
+      padding: 28px; margin-bottom: 28px; text-align: center;
       box-shadow: 0 1px 3px rgba(0,0,0,.06);
     }
     .welcome-emoji { font-size: 36px; margin-bottom: 12px; }
     .welcome h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
     .welcome p { font-size: 14px; color: var(--text-sub); line-height: 1.9; }
 
-    /* Footer */
-    .footer {
-      text-align: center;
-      margin-top: 36px;
-      font-size: 12px;
-      color: var(--text-sub);
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .card-header { display: flex; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--border); }
+    .card-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card-title { font-size: 15px; font-weight: 700; }
+    .card-link { margin-left: auto; font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 500; }
+    .card-link:hover { text-decoration: underline; }
+    .card-body { padding: 20px 24px; }
+
+    .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: none; }
+    .row-label { font-size: 12px; color: var(--text-sub); font-weight: 500; width: 90px; flex-shrink: 0; }
+    .row-value { font-size: 14px; font-weight: 500; flex: 1; word-break: break-all; }
+    .copy-btn {
+      background: var(--copy-bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 3px 10px; font-size: 11px; font-weight: 600; color: var(--text-sub);
+      cursor: pointer; transition: background .15s; white-space: nowrap;
+      font-family: 'Noto Sans KR', sans-serif;
     }
+    .copy-btn:hover { background: var(--copy-hover); }
+    .copy-btn.copied { color: var(--success); }
+
+    .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--warn-text); margin-top: 14px; font-weight: 500; }
+
+    /* 편집 모드 */
+    .edit-bar {
+      display: none; align-items: center; justify-content: space-between;
+      background: var(--edit-bg); border: 1.5px solid var(--edit-border);
+      border-radius: 10px; padding: 10px 16px; margin-bottom: 20px; gap: 10px;
+    }
+    .edit-bar.on { display: flex; }
+    .edit-bar span { font-size: 13px; font-weight: 600; color: var(--warn-text); }
+    .edit-bar-btns { display: flex; gap: 8px; }
+    .btn-save { background: var(--accent); color: #fff; border: none; border-radius: 7px; padding: 6px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
+    .btn-cancel { background: var(--copy-bg); color: var(--text-sub); border: 1px solid var(--border); border-radius: 7px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; }
+
+    [contenteditable="true"] {
+      background: var(--edit-bg); border: 1px dashed var(--edit-border);
+      border-radius: 4px; padding: 2px 6px; outline: none; min-width: 40px; display: inline-block;
+    }
+
+    /* 관리자 패널 */
+    .admin-area { margin-top: 40px; text-align: center; }
+    .btn-admin-toggle { background: none; border: none; color: var(--text-sub); font-size: 11px; cursor: pointer; opacity: .4; font-family: 'Noto Sans KR', sans-serif; }
+    .btn-admin-toggle:hover { opacity: .8; }
+
+    .pw-box { display: none; margin-top: 10px; }
+    .pw-box.on { display: block; }
+    .pw-box input {
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 12px;
+      font-size: 13px; font-family: 'Noto Sans KR', sans-serif;
+      background: var(--surface); color: var(--text); width: 200px; outline: none;
+    }
+    .pw-box input:focus { border-color: var(--accent); }
+    .btn-pw { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; margin-left: 6px; font-family: 'Noto Sans KR', sans-serif; }
+
+    .footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--text-sub); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: #fff; padding: 10px 20px; border-radius: 8px;
+      font-size: 13px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -210,10 +120,19 @@
     <p>아래 시스템에 순서대로 접속하여 초기 설정을 완료해 주세요.</p>
   </div>
 
+  <!-- 편집 모드 바 -->
+  <div class="edit-bar" id="editBar">
+    <span>✏️ 편집 모드</span>
+    <div class="edit-bar-btns">
+      <button class="btn-cancel" onclick="cancelEdit()">취소</button>
+      <button class="btn-save" onclick="saveContent()">저장</button>
+    </div>
+  </div>
+
   <div class="welcome">
     <div class="welcome-emoji">👋</div>
-    <h2>입사를 환영합니다!</h2>
-    <p>함께하게 되어 기쁩니다.<br>궁금한 사항은 담당자에게 편하게 문의해 주세요.</p>
+    <h2 id="f-welcome-title">입사를 환영합니다!</h2>
+    <p id="f-welcome-msg">함께하게 되어 기쁩니다.<br>궁금한 사항은 담당자에게 편하게 문의해 주세요.</p>
   </div>
 
   <!-- 이카운트 -->
@@ -221,22 +140,22 @@
     <div class="card-header">
       <div class="card-num">1</div>
       <div class="card-title">이카운트 ERP</div>
-      <a class="card-link" href="https://login.ecount.com/Login/" target="_blank">접속하기 →</a>
+      <a class="card-link" id="f-ec-url-link" href="https://login.ecount.com/Login/" target="_blank">접속하기 →</a>
     </div>
     <div class="card-body">
       <div class="row">
         <div class="row-label">회사코드</div>
-        <div class="row-value" id="ec-code">60973</div>
-        <button class="copy-btn" onclick="copy('ec-code', this)">복사</button>
+        <div class="row-value" id="f-ec-code">60973</div>
+        <button class="copy-btn" onclick="copy('f-ec-code', this)">복사</button>
       </div>
       <div class="row">
         <div class="row-label">아이디</div>
-        <div class="row-value">본인 이름</div>
+        <div class="row-value" id="f-ec-id">본인 이름</div>
       </div>
       <div class="row">
         <div class="row-label">초기 비밀번호</div>
-        <div class="row-value" id="ec-pw">kwskws1324!</div>
-        <button class="copy-btn" onclick="copy('ec-pw', this)">복사</button>
+        <div class="row-value" id="f-ec-pw">kwskws1324!</div>
+        <button class="copy-btn" onclick="copy('f-ec-pw', this)">복사</button>
       </div>
       <div class="warn">⚠️ 초기 비밀번호는 반드시 변경해 주세요.</div>
     </div>
@@ -251,35 +170,145 @@
     <div class="card-body">
       <div class="row">
         <div class="row-label">접속코드</div>
-        <div class="row-value" id="ms-code">sws60973</div>
-        <button class="copy-btn" onclick="copy('ms-code', this)">복사</button>
+        <div class="row-value" id="f-ms-code">sws60973</div>
+        <button class="copy-btn" onclick="copy('f-ms-code', this)">복사</button>
       </div>
       <div class="row">
         <div class="row-label">아이디</div>
-        <div class="row-value">메일 계정</div>
+        <div class="row-value" id="f-ms-id">메일 계정</div>
       </div>
       <div class="row">
         <div class="row-label">초기 비밀번호</div>
-        <div class="row-value">메일 계정과 동일</div>
+        <div class="row-value" id="f-ms-pw">메일 계정과 동일</div>
       </div>
       <div class="warn">⚠️ 초기 비밀번호는 반드시 변경해 주세요.</div>
     </div>
   </div>
 
-  <div class="footer">
-    내용 수정이 필요하면 담당자에게 문의하세요.
+  <div class="footer">내용 문의: 담당자에게 연락해 주세요.</div>
+
+  <!-- 관리자 -->
+  <div class="admin-area">
+    <button class="btn-admin-toggle" onclick="togglePwBox()">관리자</button>
+    <div class="pw-box" id="pwBox">
+      <input type="password" id="pwInput" placeholder="관리자 비밀번호" onkeydown="if(event.key==='Enter')checkPw()">
+      <button class="btn-pw" onclick="checkPw()">확인</button>
+    </div>
   </div>
 
 </div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-  function copy(id, btn) {
-    const text = document.getElementById(id).innerText;
-    navigator.clipboard.writeText(text).then(() => {
-      btn.textContent = '완료 ✓';
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
-    });
+const API = 'https://czrdvknzbkmryvnjyiki.supabase.co/functions/v1/portal-api';
+const EDITABLE_IDS = ['f-welcome-title','f-welcome-msg','f-ec-code','f-ec-id','f-ec-pw','f-ms-code','f-ms-id','f-ms-pw'];
+let adminPw = '';
+let editMode = false;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copy(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '완료 ✓'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+
+function togglePwBox() {
+  const box = document.getElementById('pwBox');
+  box.classList.toggle('on');
+  if (box.classList.contains('on')) document.getElementById('pwInput').focus();
+}
+
+function checkPw() {
+  const input = document.getElementById('pwInput').value;
+  if (!adminPw) { showToast('서버 연결 중입니다. 잠시 후 다시 시도해주세요.'); return; }
+  if (input === adminPw) {
+    enterEditMode();
+    document.getElementById('pwBox').classList.remove('on');
+    document.getElementById('pwInput').value = '';
+  } else {
+    showToast('비밀번호가 올바르지 않습니다.');
   }
+}
+
+function enterEditMode() {
+  editMode = true;
+  document.getElementById('editBar').classList.add('on');
+  EDITABLE_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.contentEditable = 'true';
+  });
+  showToast('편집 모드가 활성화되었습니다.');
+}
+
+function cancelEdit() {
+  editMode = false;
+  document.getElementById('editBar').classList.remove('on');
+  EDITABLE_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.contentEditable = 'false';
+  });
+  loadContent();
+}
+
+async function saveContent() {
+  const content = {};
+  EDITABLE_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) content[id] = el.innerHTML;
+  });
+  try {
+    const res = await fetch(`${API}?action=setConfig`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: 'notice_newemployee', value: JSON.stringify(content) })
+    });
+    if (!res.ok) throw new Error('저장 실패');
+    editMode = false;
+    document.getElementById('editBar').classList.remove('on');
+    EDITABLE_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.contentEditable = 'false';
+    });
+    showToast('저장되었습니다.');
+  } catch(e) {
+    showToast('저장 오류: ' + e.message);
+  }
+}
+
+async function loadContent() {
+  try {
+    const res = await fetch(`${API}?action=load`);
+    if (!res.ok) return;
+    const { config } = await res.json();
+    if (!config) return;
+    config.forEach(({ key, value }) => {
+      if (key === 'adminPw') adminPw = value;
+      if (key === 'notice_newemployee') {
+        try {
+          const content = JSON.parse(value);
+          EDITABLE_IDS.forEach(id => {
+            if (content[id] !== undefined) {
+              const el = document.getElementById(id);
+              if (el) el.innerHTML = content[id];
+            }
+          });
+        } catch(e) {}
+      }
+    });
+  } catch(e) {
+    console.warn('서버 연결 실패:', e.message);
+  }
+}
+
+loadContent();
 </script>
 </body>
 </html>
