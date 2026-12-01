@@ -223,6 +223,31 @@ function render(){
   document.getElementById('f-wm').contentEditable=editMode;
 }
 
+/* DOM → data 동기화 (render() 호출 전 반드시 실행) */
+function syncFromDOM(){
+  if(!editMode)return;
+  data.welcomeTitle=document.getElementById('f-wt').innerText.trim();
+  data.welcomeMsg=document.getElementById('f-wm').innerHTML;
+  document.querySelectorAll('.card').forEach(card=>{
+    const id=card.dataset.id;
+    const sys=data.systems.find(s=>s.id===id);
+    if(!sys)return;
+    const titleEl=card.querySelector('.title-edit');
+    if(titleEl)sys.title=titleEl.innerText.trim();
+    const urlEl=card.querySelector('.url-edit');
+    if(urlEl)sys.url=urlEl.innerText.trim();
+    card.querySelectorAll('.row').forEach((row,ri)=>{
+      if(!sys.rows[ri])return;
+      const lbl=row.querySelector('.lbl-edit');
+      const val=row.querySelector('.val-edit');
+      if(lbl)sys.rows[ri].label=lbl.innerText.trim();
+      if(val)sys.rows[ri].value=val.innerText.trim();
+    });
+    const warnEl=card.querySelector('.warn-edit-text');
+    if(warnEl)sys.warn=warnEl.innerText.trim();
+  });
+}
+
 /* 편집 모드 진입 */
 function enterEditMode(){
   editMode=true;
@@ -234,34 +259,12 @@ function enterEditMode(){
 function cancelEdit(){
   editMode=false;
   document.getElementById('editBar').classList.remove('on');
-  render();
+  init();
 }
 
 /* 저장 */
 async function saveContent(){
-  // DOM → data 반영
-  data.welcomeTitle=document.getElementById('f-wt').innerHTML;
-  data.welcomeMsg=document.getElementById('f-wm').innerHTML;
-
-  document.querySelectorAll('.card').forEach(card=>{
-    const id=card.dataset.id;
-    const sys=data.systems.find(s=>s.id===id);
-    if(!sys)return;
-    const titleEl=card.querySelector('.title-edit');
-    if(titleEl)sys.title=titleEl.innerHTML;
-    const urlEl=card.querySelector('.url-edit');
-    if(urlEl)sys.url=urlEl.innerText.trim();
-    card.querySelectorAll('.row').forEach((row,ri)=>{
-      if(!sys.rows[ri])return;
-      const lbl=row.querySelector('.lbl-edit');
-      const val=row.querySelector('.val-edit');
-      if(lbl)sys.rows[ri].label=lbl.innerText.trim();
-      if(val)sys.rows[ri].value=val.innerText.trim();
-    });
-    const warnEl=card.querySelector('.warn-edit-text');
-    if(warnEl)sys.warn=warnEl.innerHTML;
-  });
-
+  syncFromDOM();
   try{
     const res=await fetch(`${API}?action=setConfig`,{
       method:'POST',headers:{'Content-Type':'application/json'},
@@ -277,30 +280,36 @@ async function saveContent(){
 
 /* 카드/행 추가·삭제 */
 function addCard(){
+  syncFromDOM();
   data.systems.push({id:uid(),title:'새 시스템',url:'',rows:[{label:'항목',value:'내용',copy:false}],warn:''});
   render();
 }
 function delCard(id){
   if(!confirm('이 시스템을 삭제할까요?'))return;
+  syncFromDOM();
   data.systems=data.systems.filter(s=>s.id!==id);
   render();
 }
 function addRow(id){
+  syncFromDOM();
   const sys=data.systems.find(s=>s.id===id);
   if(sys)sys.rows.push({label:'항목',value:'내용',copy:false});
   render();
 }
 function delRow(id,ri){
+  syncFromDOM();
   const sys=data.systems.find(s=>s.id===id);
   if(sys)sys.rows.splice(ri,1);
   render();
 }
 function addWarn(id){
+  syncFromDOM();
   const sys=data.systems.find(s=>s.id===id);
   if(sys)sys.warn='⚠️ 주의사항을 입력하세요.';
   render();
 }
 function delWarn(id){
+  syncFromDOM();
   const sys=data.systems.find(s=>s.id===id);
   if(sys)sys.warn='';
   render();
