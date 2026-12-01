@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>신입직원 안내</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-sub: #64748b;
+      --accent: #1e40af;
+      --accent-light: #eff4ff;
+      --accent-bar: #1e40af;
+      --warn-bg: #fff7ed;
+      --warn-border: #fed7aa;
+      --warn-text: #9a3412;
+      --copy-bg: #f1f5f9;
+      --copy-hover: #e2e8f0;
+      --success: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --border: #334155;
+        --text: #f1f5f9;
+        --text-sub: #94a3b8;
+        --accent: #60a5fa;
+        --accent-light: #1e3a5f;
+        --accent-bar: #3b82f6;
+        --warn-bg: #431407;
+        --warn-border: #9a3412;
+        --warn-text: #fdba74;
+        --copy-bg: #0f172a;
+        --copy-hover: #334155;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 16px 80px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header .org {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .header p {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .card-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-link {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .card-link:hover { text-decoration: underline; }
+    .card-body { padding: 20px 24px; }
+
+    /* Row */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .row:last-child { border-bottom: none; }
+    .row-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 500;
+      width: 90px;
+      flex-shrink: 0;
+    }
+    .row-value {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+      flex: 1;
+      word-break: break-all;
+    }
+    .copy-btn {
+      background: var(--copy-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+    .copy-btn:hover { background: var(--copy-hover); }
+    .copy-btn.copied { color: var(--success); }
+
+    /* Warning */
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--warn-text);
+      margin-top: 14px;
+      font-weight: 500;
+    }
+
+    /* Welcome box */
+    .welcome {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-bar);
+      border-radius: 12px;
+      padding: 28px 28px;
+      margin-bottom: 28px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .welcome-emoji { font-size: 36px; margin-bottom: 12px; }
+    .welcome h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+    .welcome p { font-size: 14px; color: var(--text-sub); line-height: 1.9; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div class="org">대한사회복지회</div>
+    <h1>신입직원 업무 시스템 안내</h1>
+    <p>아래 시스템에 순서대로 접속하여 초기 설정을 완료해 주세요.</p>
+  </div>
+
+  <div class="welcome">
+    <div class="welcome-emoji">👋</div>
+    <h2>입사를 환영합니다!</h2>
+    <p>함께하게 되어 기쁩니다.<br>궁금한 사항은 담당자에게 편하게 문의해 주세요.</p>
+  </div>
+
+  <!-- 이카운트 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <div class="card-title">이카운트 ERP</div>
+      <a class="card-link" href="https://login.ecount.com/Login/" target="_blank">접속하기 →</a>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-label">회사코드</div>
+        <div class="row-value" id="ec-code">60973</div>
+        <button class="copy-btn" onclick="copy('ec-code', this)">복사</button>
+      </div>
+      <div class="row">
+        <div class="row-label">아이디</div>
+        <div class="row-value">본인 이름</div>
+      </div>
+      <div class="row">
+        <div class="row-label">초기 비밀번호</div>
+        <div class="row-value" id="ec-pw">kwskws1324!</div>
+        <button class="copy-btn" onclick="copy('ec-pw', this)">복사</button>
+      </div>
+      <div class="warn">⚠️ 초기 비밀번호는 반드시 변경해 주세요.</div>
+    </div>
+  </div>
+
+  <!-- 오피스메신저 -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <div class="card-title">오피스메신저</div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="row-label">접속코드</div>
+        <div class="row-value" id="ms-code">sws60973</div>
+        <button class="copy-btn" onclick="copy('ms-code', this)">복사</button>
+      </div>
+      <div class="row">
+        <div class="row-label">아이디</div>
+        <div class="row-value">메일 계정</div>
+      </div>
+      <div class="row">
+        <div class="row-label">초기 비밀번호</div>
+        <div class="row-value">메일 계정과 동일</div>
+      </div>
+      <div class="warn">⚠️ 초기 비밀번호는 반드시 변경해 주세요.</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    내용 수정이 필요하면 담당자에게 문의하세요.
+  </div>
+
+</div>
+<script>
+  function copy(id, btn) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '완료 ✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
