@@ -1330,26 +1330,66 @@ function showToast(msg, ms = 2800) {
 /* ===================================================
    초기화 (Supabase → localStorage fallback)
 =================================================== */
+let lastServerSnapshot = null;
+let lastServerCheck    = 0;
+
+async function fetchServerData() {
+  const res = await fetch(`${PORTAL_API}?action=load`, { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const text = await res.text();
+  lastServerCheck = Date.now();
+  return { text, data: JSON.parse(text) };
+}
+
+function applyServerData({ config, links }) {
+  if (config) {
+    config.forEach(({ key, value }) => {
+      if (key === 'orgName')    cfg.orgName  = value;
+      if (key === 'adminPw')    cfg.adminPw  = value;
+      if (key === 'fontKey')    cfg.fontKey  = value;
+      if (key === 'headerLogo') cfg.logo     = value || null;
+      if (key === 'bgLogo')     cfg.bgLogo   = value || null;
+      if (key === 'catFont')    cfg.catFont  = value || null;
+      if (key === 'catSize')    cfg.catSize  = value || null;
+      if (key === 'linkFont')   cfg.linkFont = value || null;
+      if (key === 'linkSize')   cfg.linkSize = value || null;
+    });
+  }
+  if (links && links.length > 0) cfg.links = links;
+  saveCfg();
+}
+
+/* 이미 접속해 있는 사용자 화면을 최신 데이터로 갱신 (탭이 보일 때만, 관리자 편집 중 제외) */
+const REFRESH_INTERVAL_MS = 3 * 60 * 1000;
+
+async function refreshFromServer() {
+  if (document.hidden) return;
+  if (document.getElementById('adminPanel').style.display !== 'none') return;
+  if (document.querySelector('.modal-overlay.open')) return;
+  try {
+    const { text, data } = await fetchServerData();
+    if (text === lastServerSnapshot) return;
+    const prevFont = cfg.fontKey;
+    applyServerData(data);
+    lastServerSnapshot = text;
+    if (cfg.fontKey !== prevFont && cfg.fontKey !== 'Montserrat') await applyFont(cfg.fontKey);
+    renderPortal();
+  } catch (e) {
+    console.warn('포털 데이터 갱신 실패:', e.message);
+  }
+}
+
+setInterval(refreshFromServer, REFRESH_INTERVAL_MS);
+document.addEventListener('visibilitychange', () => {
+  // 탭으로 돌아왔을 때 즉시 확인하되, 직전 확인 후 30초 이내면 생략
+  if (!document.hidden && Date.now() - lastServerCheck > 30 * 1000) refreshFromServer();
+});
+
 async function initApp() {
   try {
-    const res = await fetch(`${PORTAL_API}?action=load`);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const { config, links } = await res.json();
-    if (config) {
-      config.forEach(({ key, value }) => {
-        if (key === 'orgName')    cfg.orgName  = value;
-        if (key === 'adminPw')    cfg.adminPw  = value;
-        if (key === 'fontKey')    cfg.fontKey  = value;
-        if (key === 'headerLogo') cfg.logo     = value || null;
-        if (key === 'bgLogo')     cfg.bgLogo   = value || null;
-        if (key === 'catFont')    cfg.catFont  = value || null;
-        if (key === 'catSize')    cfg.catSize  = value || null;
-        if (key === 'linkFont')   cfg.linkFont = value || null;
-        if (key === 'linkSize')   cfg.linkSize = value || null;
-      });
-    }
-    if (links && links.length > 0) cfg.links = links;
-    saveCfg();
+    const { text, data } = await fetchServerData();
+    applyServerData(data);
+    lastServerSnapshot = text;
   } catch (e) {
     console.warn('Supabase 연결 실패 — 로컬 캐시 사용:', e.message);
     showToast('오프라인 모드: 로컬 저장 데이터를 사용합니다.');
